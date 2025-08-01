@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Registrasi</title>
+    <style>
+        /* Mengatur dasar halaman */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Kontainer utama untuk form */
+        .form-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+        }
+
+        /* Judul form */
+        h2 {
+            text-align: center;
+            color: #1c1e21;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        /* Grup input (label + input) */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        /* Input field */
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #dddfe2;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #1877f2; /* Warna biru saat aktif, bisa diganti hitam jika mau */
+            box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.2);
+        }
+
+        /* Tombol submit */
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background-color: #000000;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #333333;
+        }
+
+        /* Teks untuk beralih form */
+        .switch-form-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #606770;
+        }
+
+        .switch-form-text a {
+            color: #000000;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .switch-form-text a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Kelas untuk menyembunyikan form */
+        .hidden {
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <form id="login-form">
+            <h2>Login</h2>
+            <div class="input-group">
+                <input type="email" id="login-email" name="email" placeholder="Alamat Email" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="login-password" name="password" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn">Masuk</button>
+            <p class="switch-form-text">
+                Belum punya akun? <a href="#" id="show-register">Daftar di sini</a>
+            </p>
+        </form>
+
+        <form id="register-form" class="hidden">
+            <h2>Registrasi</h2>
+            <div class="input-group">
+                <input type="text" id="register-name" name="name" placeholder="Nama Lengkap" required>
+            </div>
+            <div class="input-group">
+                <input type="email" id="register-email" name="email" placeholder="Alamat Email" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="register-password" name="password" placeholder="Buat Password" required>
+            </div>
+            <button type="submit" class="btn">Daftar</button>
+            <p class="switch-form-text">
+                Sudah punya akun? <a href="#" id="show-login">Masuk di sini</a>
+            </p>
+        </form>
+    </div>
+
+    <script>
+        // Mengambil elemen yang dibutuhkan
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const showRegisterLink = document.getElementById('show-register');
+        const showLoginLink = document.getElementById('show-login');
+
+        // Event listener untuk menampilkan form registrasi
+        showRegisterLink.addEventListener('click', function(e) {
+            e.preventDefault(); // Mencegah link berpindah halaman
+            loginForm.classList.add('hidden');
+            registerForm.classList.remove('hidden');
+        });
+
+        // Event listener untuk menampilkan form login
+        showLoginLink.addEventListener('click', function(e) {
+            e.preventDefault(); // Mencegah link berpindah halaman
+            registerForm.classList.add('hidden');
+            loginForm.classList.remove('hidden');
+        });
+    </script>
+
+</body>
+</html>
